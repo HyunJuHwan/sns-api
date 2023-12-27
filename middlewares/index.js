@@ -22,7 +22,8 @@ exports.verifyToken = (req, res, next) => {
         res.locals.decoded = jwt.verify(req.headers.authorization, process.env.JWT_SECRET);
         return next();
     } catch (error) {
-        if(error.name === ' TokenExpriseError'){
+        console.log(error.name);
+        if(error.name === 'TokenExpiredError'){
             return res.status(419).json({
                 code: 419,
                 message: '토근이 만료되었습니다.'

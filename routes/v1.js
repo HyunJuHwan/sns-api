@@ -5,6 +5,7 @@ const { verifyToken } = require('../middlewares')
 
 // /v1/token
 router.post('/token', createToken); //req.body.clientSecret
+
 router.get('/test', verifyToken, tokenTest);
 
 
